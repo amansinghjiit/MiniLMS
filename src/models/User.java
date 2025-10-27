@@ -1,19 +1,13 @@
 package models;
 
-import java.io.Serializable;
-
-public abstract class User implements Serializable {
-    protected String username;
-    protected String password;
-    protected String fullName;
-
-    public User(String username, String password, String fullName) {
+public class User {
+    public String username;
+    public String password;
+    public String role;
+    
+    public User(String username, String password, String role) {
         this.username = username;
         this.password = password;
-        this.fullName = fullName;
+        this.role = role;
     }
-
-    public String getUsername() { return username; }
-    public String getPassword() { return password; }
-    public String getFullName() { return fullName; }
 }

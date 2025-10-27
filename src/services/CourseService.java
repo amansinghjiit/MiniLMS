@@ -1,44 +1,39 @@
 package services;
 
 import models.*;
-import java.util.*;
 
 public class CourseService {
-    private Map<String, Course> coursesById = new HashMap<>();
-    private int nextCourseId = 1;
+    private static Course[] courses = new Course[50];
+    private static int courseCount = 0;
 
-    // Create course; prevents duplicate course name for same instructor
-    public Optional<Course> createCourse(String name, String instructorUsername) {
-        for (Course c : coursesById.values()) {
-            if (c.getName().equalsIgnoreCase(name) && c.getInstructorUsername().equals(instructorUsername)) {
-                return Optional.empty();
+    public static void addCourse(String courseName, String instructorUsername) {
+        courses[courseCount++] = new Course(courseName, instructorUsername);
+    }
+
+    public static void assignCourseToStudent(String courseName, Student student) {
+        if (student.courseCount < 10) {
+            student.assignedCourses[student.courseCount++] = courseName;
+            System.out.println("Course assigned to student successfully");
+        } else {
+            System.out.println("Student reached maximum course limit");
+        }
+    }
+
+    public static void listCourses() {
+        System.out.println("\nAll Courses:");
+        if (courseCount == 0) {
+            System.out.println("No courses available");
+        } else {
+            for (int i = 0; i < courseCount; i++) {
+                System.out.println((i + 1) + ") " + courses[i].name + " by " + courses[i].instructorUsername);
             }
         }
-        String id = "C" + (nextCourseId++);
-        Course c = new Course(id, name, instructorUsername);
-        coursesById.put(id, c);
-        return Optional.of(c);
     }
 
-    public List<Course> listAllCourses() {
-        return new ArrayList<>(coursesById.values());
-    }
-
-    public Optional<Course> findById(String id) {
-        return Optional.ofNullable(coursesById.get(id));
-    }
-
-    public boolean enrollStudent(String courseId, String studentUsername) {
-        Course c = coursesById.get(courseId);
-        if (c == null) return false;
-        return c.enrollStudent(studentUsername);
-    }
-
-    // add assignment object to course
-    public boolean addAssignmentToCourse(String courseId, Assignment assignment) {
-        Course c = coursesById.get(courseId);
-        if (c == null) return false;
-        c.addAssignment(assignment);
-        return true;
+    public static Course findCourseByName(String name) {
+        for (int i = 0; i < courseCount; i++) {
+            if (courses[i].name.equals(name)) return courses[i];
+        }
+        return null;
     }
 }

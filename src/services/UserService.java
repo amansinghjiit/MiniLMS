@@ -1,32 +1,42 @@
 package services;
 
 import models.*;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 
 public class UserService {
-    private Map<String, User> users = new HashMap<>();
+    private User[] users = new User[100];
+    private int userCount = 0;
 
-    public boolean registerStudent(String username, String password, String fullName) {
-        if (users.containsKey(username)) return false;
-        users.put(username, new Student(username, password, fullName));
-        return true;
+    public void register(String username, String password, String role) {
+        if (findUserByUsername(username) != null) {
+            System.out.println("Username already exists");
+            return;
+        }
+
+        if (role.equals("student")) {
+            users[userCount++] = new Student(username, password);
+        } else if (role.equals("instructor")) {
+            users[userCount++] = new Instructor(username, password);
+        }
+        System.out.println("User registered successfully");
     }
 
-    public boolean registerInstructor(String username, String password, String fullName) {
-        if (users.containsKey(username)) return false;
-        users.put(username, new Instructor(username, password, fullName));
-        return true;
+    public User login(String username, String password) {
+        for (int i = 0; i < userCount; i++) {
+            if (users[i].username.equals(username) && users[i].password.equals(password)) {
+                return users[i];
+            }
+        }
+        return null;
     }
 
-    public Optional<User> login(String username, String password) {
-        User u = users.get(username);
-        if (u != null && u.getPassword().equals(password)) return Optional.of(u);
-        return Optional.empty();
+    public User findUserByUsername(String username) {
+        for (int i = 0; i < userCount; i++) {
+            if (users[i].username.equals(username)) return users[i];
+        }
+        return null;
     }
 
-    public Optional<User> findByUsername(String username) {
-        return Optional.ofNullable(users.get(username));
+    public User[] getAllUsers() {
+        return users;
     }
 }

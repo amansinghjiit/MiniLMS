@@ -1,20 +1,21 @@
 package models;
 
-import java.util.HashSet;
-import java.util.Set;
-
 public class Student extends User {
-    private Set<String> enrolledCourseIds = new HashSet<>();
+    public String[] assignedCourses = new String[10];
+    public int courseCount = 0;
 
-    public Student(String username, String password, String fullName) {
-        super(username, password, fullName);
+    public Student(String username, String password) {
+        super(username, password, "student");
     }
 
-    public boolean enroll(String courseId) {
-        return enrolledCourseIds.add(courseId); // false if already enrolled
-    }
-
-    public Set<String> getEnrolledCourseIds() {
-        return enrolledCourseIds;
+    public void viewCourses() {
+        System.out.println("\n--- Assigned Courses ---");
+        if (courseCount == 0) {
+            System.out.println("No courses assigned yet.");
+        } else {
+            for (int i = 0; i < courseCount; i++) {
+                System.out.println((i + 1) + ") " + assignedCourses[i]);
+            }
+        }
     }
 }
